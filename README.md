@@ -88,6 +88,47 @@ python manage.py runserver
 
 Last but not least, go to this address http://127.0.0.1:8000
 
+## Common issues
+
+### `ModuleNotFoundError: No module named 'pkg_resources'`
+
+If you see this while starting Django and the traceback points to `django-model-utils`, your virtual environment is missing `setuptools`.
+
+Install it in the same environment you use to run the project:
+
+```bash
+python -m pip install "setuptools<81"
+```
+
+Then reinstall the project requirements to make sure the environment is in sync:
+
+```bash
+pip install -r requirements.txt
+```
+
+### `ValueError: Invalid truth value: release`
+
+This usually means your shell has a `DEBUG` environment variable set to `release`, which overrides the value in `.env`.
+
+Check the current value:
+
+```bash
+echo $DEBUG
+```
+
+If it prints `release`, unset it and try again:
+
+```bash
+unset DEBUG
+python manage.py runserver
+```
+
+If you want to keep `DEBUG` exported in your shell, use a valid boolean value instead:
+
+```bash
+export DEBUG=True
+```
+
 #### _Check [this page](https://adilmohak.github.io/dj-lms-starter/) for more insight and support._
 
 # References
